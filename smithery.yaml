@@ -17,8 +17,8 @@ startCommand:
       - ADZUNA_APP_KEY
   commandFunction: |-
     (config) => ({
-      command: 'python',
-      args: ['server.py'],
+      command: 'bun',
+      args: ['run', 'src/index.ts'],
       env: {
         ADZUNA_APP_ID: config.ADZUNA_APP_ID,
         ADZUNA_APP_KEY: config.ADZUNA_APP_KEY

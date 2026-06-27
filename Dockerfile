@@ -1,15 +1,15 @@
-FROM python:3.12-slim
+FROM oven/bun:latest
 
 WORKDIR /app
 
 # Copy dependency files
-COPY requirements.txt pyproject.toml ./
+COPY package.json bun.lock ./
 
 # Install dependencies
-RUN pip install --no-cache-dir -r requirements.txt
+RUN bun install --frozen-lockfile
 
 # Copy application code
-COPY server.py ./
+COPY src/ ./src/
 
 # Run the server
-CMD ["python", "server.py"]
+CMD ["bun", "run", "src/index.ts"]
